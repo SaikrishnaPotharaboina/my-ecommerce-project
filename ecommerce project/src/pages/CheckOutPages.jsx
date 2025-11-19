@@ -1,6 +1,7 @@
 import './CheckOutPage.css'
 import './checkout-header.css'
 export function CheckOutPages(){
+  
   return (
     <>
       <title>Checkout</title>
