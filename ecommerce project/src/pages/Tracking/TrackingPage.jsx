@@ -1,4 +1,4 @@
-import { Header } from '../components/Header';
+import { Header } from '../../components/Header';
 import { Link, useParams } from 'react-router';
 import './Tracking.css'
 import { useEffect, useState } from 'react';
