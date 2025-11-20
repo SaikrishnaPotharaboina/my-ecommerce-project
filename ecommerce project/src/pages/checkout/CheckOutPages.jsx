@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useState, useEffect } from "react";
-import { OrderSummaryPage } from "./orderSummary";
+import { OrderSummaryPage } from "./OrderSummary";
 import { PaymentSummary } from "./PaymentSummry";
 import "./CheckOutPage.css";
 import "./checkout-header.css";
