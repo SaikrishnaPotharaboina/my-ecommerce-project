@@ -7,7 +7,7 @@ export function Product({ product, loadCart }) {
   const [showAddedMessage, setShowAddedMessage] = useState(false);
 
   const addToCart = async () => {
-    await axios.post("/api/cart-items", {
+    await axios.post("https://ecommerce-backend-ufb9.onrender.com/api/cart-items", {
       productId: product.id,
       quantity,
     });

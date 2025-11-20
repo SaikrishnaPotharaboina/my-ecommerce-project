@@ -6,13 +6,13 @@ export function CartItemsDetails({ cartItem, loadCart }) {
   const [isUpdatingQuantity ,setIsUpdatingQuantity] = useState(false);
    const [quantity, setQuantity] = useState(cartItem.quantity);
   const deleteCartItem = async () => {
-    await axios.delete(`/api/cart-items/${cartItem.productId}`);
+    await axios.delete(`https://ecommerce-backend-ufb9.onrender.com/api/cart-items/${cartItem.productId}`)
     await loadCart();
   };
 
   const updateQuantity = async () =>{
     if (isUpdatingQuantity) {
-      await axios.put(`/api/cart-items/${cartItem.productId}`, {
+      await axios.put(`https://ecommerce-backend-ufb9.onrender.com/api/cart-items/${cartItem.productId}`, {
         quantity: Number(quantity),
       });
       await loadCart();

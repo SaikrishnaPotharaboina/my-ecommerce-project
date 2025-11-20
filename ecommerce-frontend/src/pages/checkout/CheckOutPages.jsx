@@ -13,7 +13,7 @@ export function CheckOutPages({ cart ,loadCart }) {
 
   useEffect(() => {
     const fetchCheckOutData = async ()=>{
-      const response = await axios.get("/api/delivery-options?expand=estimatedDeliveryTime");
+      const response = await axios.get("https://ecommerce-backend-ufb9.onrender.com/api/delivery-options?expand=estimatedDeliveryTime")
         setDeliveryOptions(response.data);
     };
     fetchCheckOutData();
@@ -21,7 +21,8 @@ export function CheckOutPages({ cart ,loadCart }) {
 
   useEffect (()=>{
     const fetchPaymentSummary = async () => {
-      const response = await axios.get("/api/payment-summary")
+      const response = await axios.get("https://ecommerce-backend-ufb9.onrender.com/api/payment-summary")
+
         setPaymentSummary(response.data);
     }
     fetchPaymentSummary();

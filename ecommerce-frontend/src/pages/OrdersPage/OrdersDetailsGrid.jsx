@@ -9,7 +9,7 @@ export function OrdersDetailsGrid({ order, loadCart }) {
     try {
       setIsAdding(productId);
 
-      await axios.post("/api/cart-items", {
+      await axios.post("https://ecommerce-backend-ufb9.onrender.com/api/cart-items", {
         productId,
         quantity: 1,
       });
