@@ -21,9 +21,11 @@ export function OrderSummaryPage({ cart, deliveryOptions, loadCart }) {
                   "dddd , MMMM D "
                 )}
               </div>
+              <div className="cart-item-details-grid">
               <CartItemsDetails cartItem={cartItem} loadCart={loadCart} />
               <DeliveryOptions cartItem={cartItem} deliveryOptions={deliveryOptions} loadCart={loadCart} />
             </div>
+          </div>
           );
         })}
     </div>
