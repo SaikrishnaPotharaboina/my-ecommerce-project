@@ -5,30 +5,31 @@ import { PaymentSummary } from "./PaymentSummry";
 import "./CheckOutPage.css";
 import "./checkout-header.css";
 
+const BACKEND_URL = "https://ecommerce-backend-ufb9.onrender.com";
 
-
-export function CheckOutPages({ cart ,loadCart }) {
+export function CheckOutPages({ cart, loadCart }) {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
   const [paymentSummary, setPaymentSummary] = useState(null);
 
   useEffect(() => {
-    const fetchCheckOutData = async ()=>{
-      const response = await axios.get("https://ecommerce-backend-ufb9.onrender.com/api/delivery-options?expand=estimatedDeliveryTime")
-        setDeliveryOptions(response.data);
+    const fetchCheckOutData = async () => {
+      const response = await axios.get(
+        `${BACKEND_URL}/api/delivery-options?expand=estimatedDeliveryTime`
+      );
+      setDeliveryOptions(response.data);
     };
     fetchCheckOutData();
   }, []);
 
-  useEffect (()=>{
+  useEffect(() => {
     const fetchPaymentSummary = async () => {
-      const response = await axios.get("https://ecommerce-backend-ufb9.onrender.com/api/payment-summary")
-
-        setPaymentSummary(response.data);
-    }
+      const response = await axios.get(`${BACKEND_URL}/api/payment-summary`);
+      setPaymentSummary(response.data);
+    };
     fetchPaymentSummary();
-  },[cart])
+  }, [cart]);
 
- const itemCount = (() => {
+  const itemCount = (() => {
     if (!cart) return 0;
 
     const itemsArray = Array.isArray(cart) ? cart : cart.items ?? null;
@@ -41,7 +42,6 @@ export function CheckOutPages({ cart ,loadCart }) {
       }, 0);
     }
 
-    // fallback to server-provided totalItems if present
     const fallback = Number(cart?.totalItems);
     return Number.isFinite(fallback) ? fallback : 0;
   })();
@@ -53,8 +53,12 @@ export function CheckOutPages({ cart ,loadCart }) {
         <div className="header-content">
           <div className="checkout-header-left-section">
             <a href="/">
-              <img className="logo" src="images/logo.png" />
-              <img className="mobile-logo" src="images/mobile-logo.png" />
+              <img className="logo"
+                src={`${BACKEND_URL}/images/logo.png`}
+              />
+              <img className="mobile-logo"
+                src={`${BACKEND_URL}/images/mobile-logo.png`}
+              />
             </a>
           </div>
 
@@ -67,7 +71,9 @@ export function CheckOutPages({ cart ,loadCart }) {
           </div>
 
           <div className="checkout-header-right-section">
-            <img src="images/icons/checkout-lock-icon.png" />
+            <img
+              src={`${BACKEND_URL}/images/icons/checkout-lock-icon.png`}
+            />
           </div>
         </div>
       </div>
@@ -76,8 +82,15 @@ export function CheckOutPages({ cart ,loadCart }) {
         <div className="page-title">Review your order</div>
 
         <div className="checkout-grid">
-          <OrderSummaryPage cart={cart} deliveryOptions={ deliveryOptions} loadCart={loadCart} />
-          <PaymentSummary paymentSummary={paymentSummary} loadCart={loadCart} />
+          <OrderSummaryPage
+            cart={cart}
+            deliveryOptions={deliveryOptions}
+            loadCart={loadCart}
+          />
+          <PaymentSummary
+            paymentSummary={paymentSummary}
+            loadCart={loadCart}
+          />
         </div>
       </div>
     </>

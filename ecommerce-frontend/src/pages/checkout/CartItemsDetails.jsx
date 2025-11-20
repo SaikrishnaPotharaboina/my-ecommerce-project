@@ -27,7 +27,7 @@ export function CartItemsDetails({ cartItem, loadCart }) {
 
   return (
     <>
-      <img className="product-image" src={cartItem.product.image} />
+      <img className="product-image" src={`https://ecommerce-backend-ufb9.onrender.com/${cartItem.product.image}`} />
 
       <div className="cart-item-details">
         <div className="product-name">{cartItem.product.name}</div>

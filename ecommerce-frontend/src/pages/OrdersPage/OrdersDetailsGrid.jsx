@@ -1,6 +1,9 @@
 import axios from "axios";
 import dayjs from "dayjs";
 import { Fragment, useState } from "react";
+
+const BACKEND_URL = "https://ecommerce-backend-ufb9.onrender.com";
+
 export function OrdersDetailsGrid({ order, loadCart }) {
   const [isAdding, setIsAdding] = useState("");
   const [messageProductId, setMessageProductId] = useState(null);
@@ -9,21 +12,22 @@ export function OrdersDetailsGrid({ order, loadCart }) {
     try {
       setIsAdding(productId);
 
-      await axios.post("https://ecommerce-backend-ufb9.onrender.com/api/cart-items", {
+      await axios.post(`${BACKEND_URL}/api/cart-items`, {
         productId,
         quantity: 1,
       });
-      await loadCart(); // refresh cart instantly
 
-      setMessageProductId(true); // show success message
+      await loadCart();
+
+      setMessageProductId(productId);
 
       setTimeout(() => {
-        setMessageProductId(false);
+        setMessageProductId(null);
       }, 2000);
     } catch (err) {
       console.error(err);
     }
-    await loadCart();
+
     setIsAdding(null);
   };
 
@@ -31,39 +35,48 @@ export function OrdersDetailsGrid({ order, loadCart }) {
     <div className="order-details-grid">
       {order.products.map((orderProduct) => {
         const product = orderProduct.product;
+
         return (
-          <Fragment key={orderProduct.product.id}>
+          <Fragment key={product.id}>
             <div className="product-image-container">
-              <img src={orderProduct.product.image} />
+              {/* PRODUCT IMAGE FIXED */}
+              <img
+                src={`${BACKEND_URL}/${product.image}`}
+                alt={product.name}
+              />
             </div>
 
             <div className="product-details">
-              <div className="product-name">{orderProduct.product.name}</div>
+              <div className="product-name">{product.name}</div>
+
               <div className="product-delivery-date">
                 Arriving on:{" "}
                 {dayjs(orderProduct.estimatedDelivaryTimeMs).format("MMMM D")}
               </div>
+
               <div className="product-quantity">
-                Quantity: {orderProduct.quantity}{" "}
+                Quantity: {orderProduct.quantity}
               </div>
+
+              {/* BUY AGAIN BUTTON FIXED */}
               <button
                 className="buy-again-button button-primary"
-                onClick={() => {
-                  addToCart(product.id);
-                }}
+                onClick={() => addToCart(product.id)}
               >
                 <img
                   className="buy-again-icon"
-                  src="/images/icons/buy-again.png"
+                  src={`${BACKEND_URL}/images/icons/buy-again.png`}
                 />
                 <span className="buy-again-message">
-                  {isAdding === product.id ? "Adding" : "Add to Cart"}
+                  {isAdding === product.id ? "Adding..." : "Add to Cart"}
                 </span>
               </button>
+
+              {/* SUCCESS MESSAGE FIXED */}
               {messageProductId === product.id && (
                 <div className="added-message">
                   <img
-                    src="/images/icons/buy-again.png"
+                    src={`${BACKEND_URL}/images/icons/buy-again.png`}
                     className="added-icon"
                   />
                   Added to cart!
@@ -72,7 +85,7 @@ export function OrdersDetailsGrid({ order, loadCart }) {
             </div>
 
             <div className="product-actions">
-              <a href={`/tracking/${order.id}/${orderProduct.product.id}`}>
+              <a href={`/tracking/${order.id}/${product.id}`}>
                 <button className="track-package-button button-secondary">
                   Track package
                 </button>
