@@ -1,9 +1,36 @@
+import axios from "axios";
 import dayjs from "dayjs";
-import { Fragment } from "react";
-export function OrdersDetailsGrid({order}) {
+import { Fragment, useState } from "react";
+export function OrdersDetailsGrid({ order, loadCart }) {
+  const [isAdding, setIsAdding] = useState("");
+  const [messageProductId, setMessageProductId] = useState(null);
+
+  const addToCart = async (productId) => {
+    try {
+      setIsAdding(productId);
+
+      await axios.post("/api/cart-items", {
+        productId,
+        quantity: 1,
+      });
+      await loadCart(); // refresh cart instantly
+
+      setMessageProductId(true); // show success message
+
+      setTimeout(() => {
+        setMessageProductId(false);
+      }, 2000);
+    } catch (err) {
+      console.error(err);
+    }
+    await loadCart();
+    setIsAdding(null);
+  };
+
   return (
     <div className="order-details-grid">
       {order.products.map((orderProduct) => {
+        const product = orderProduct.product;
         return (
           <Fragment key={orderProduct.product.id}>
             <div className="product-image-container">
@@ -17,15 +44,31 @@ export function OrdersDetailsGrid({order}) {
                 {dayjs(orderProduct.estimatedDelivaryTimeMs).format("MMMM D")}
               </div>
               <div className="product-quantity">
-                Quantity: {orderProduct.qunatity}{" "}
+                Quantity: {orderProduct.quantity}{" "}
               </div>
-              <button className="buy-again-button button-primary">
+              <button
+                className="buy-again-button button-primary"
+                onClick={() => {
+                  addToCart(product.id);
+                }}
+              >
                 <img
                   className="buy-again-icon"
-                  src="images/icons/buy-again.png"
+                  src="/images/icons/buy-again.png"
                 />
-                <span className="buy-again-message">Add to Cart</span>
+                <span className="buy-again-message">
+                  {isAdding === product.id ? "Adding" : "Add to Cart"}
+                </span>
               </button>
+              {messageProductId === product.id && (
+                <div className="added-message">
+                  <img
+                    src="/images/icons/buy-again.png"
+                    className="added-icon"
+                  />
+                  Added to cart!
+                </div>
+              )}
             </div>
 
             <div className="product-actions">

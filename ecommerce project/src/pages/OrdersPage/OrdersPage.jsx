@@ -6,7 +6,7 @@ import { formatMoney } from "../../utils/money";
 import "./Orderspage.css";
 import { OrdersDetailsGrid } from "./OrdersDetailsGrid";
 
-export function OrdersPage({ cart }) {
+export function OrdersPage({ cart ,loadCart }) {
   const [orders, setOrders] = useState([]);
 
   useEffect(() => {
@@ -45,7 +45,7 @@ export function OrdersPage({ cart }) {
                   </div>
                 </div>
 
-              <OrdersDetailsGrid order={order} />
+              <OrdersDetailsGrid order={order} loadCart={loadCart} />
               </div>
             );
           })}
