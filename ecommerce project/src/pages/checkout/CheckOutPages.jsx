@@ -27,6 +27,24 @@ export function CheckOutPages({ cart ,loadCart }) {
     fetchPaymentSummary();
   },[cart])
 
+ const itemCount = (() => {
+    if (!cart) return 0;
+
+    const itemsArray = Array.isArray(cart) ? cart : cart.items ?? null;
+
+    if (itemsArray && Array.isArray(itemsArray)) {
+      return itemsArray.reduce((sum, it) => {
+        const raw = it?.quantity ?? it?.qty ?? it?.count ?? it?._qty ?? 1;
+        const n = Number(raw);
+        return sum + (Number.isFinite(n) ? n : 0);
+      }, 0);
+    }
+
+    // fallback to server-provided totalItems if present
+    const fallback = Number(cart?.totalItems);
+    return Number.isFinite(fallback) ? fallback : 0;
+  })();
+
   return (
     <>
       <title>Checkout</title>
@@ -42,7 +60,7 @@ export function CheckOutPages({ cart ,loadCart }) {
           <div className="checkout-header-middle-section">
             Checkout (
             <a className="return-to-home-link" href="/">
-              3 items
+              {itemCount} item{itemCount !== 1 ? "s" : ""}
             </a>
             )
           </div>
