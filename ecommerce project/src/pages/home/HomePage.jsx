@@ -6,7 +6,7 @@ import { ProductGrids } from "./ProductsGrid";
 
 import "./HomePage.css";
 
-export function HomePage({cart}) {
+export function HomePage({cart, loadCart}) {
   const [products,setProducts] = useState([]);
   
   useEffect(() => {
@@ -23,7 +23,7 @@ export function HomePage({cart}) {
 
       <Header cart={cart} />
       <div className="home-page">
-        <ProductGrids products={products} />
+        <ProductGrids products={products} loadCart={loadCart} />
       </div>
     </>
   );
