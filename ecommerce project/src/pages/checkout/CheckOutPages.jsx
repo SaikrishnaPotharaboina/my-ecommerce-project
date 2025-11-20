@@ -7,7 +7,7 @@ import "./checkout-header.css";
 
 
 
-export function CheckOutPages({ cart }) {
+export function CheckOutPages({ cart ,loadCart }) {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
   const [paymentSummary, setPaymentSummary] = useState(null);
 
@@ -20,7 +20,7 @@ export function CheckOutPages({ cart }) {
         setPaymentSummary(response.data);
     };
     fetchCheckOutData();
-  }, []);
+  }, [cart]);
 
   return (
     <>
@@ -52,7 +52,7 @@ export function CheckOutPages({ cart }) {
         <div className="page-title">Review your order</div>
 
         <div className="checkout-grid">
-          <OrderSummaryPage cart={cart} deliveryOptions={ deliveryOptions} />
+          <OrderSummaryPage cart={cart} deliveryOptions={ deliveryOptions} loadCart={loadCart} />
           <PaymentSummary paymentSummary={paymentSummary} />
         </div>
       </div>

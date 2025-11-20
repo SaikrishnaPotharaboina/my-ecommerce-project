@@ -17,16 +17,17 @@ function App() {
       const response = await axios.get("/api/cart-items?expand=product")
       setCart(response.data);
     };
-
   useEffect(()=>{
     loadCart();
   },[]);
     
   return (
     <Routes>
-      <Route index element={<HomePage cart={cart} loadCart= {loadCart} /> } />
-      <Route path='checkout' element={<CheckOutPages cart={cart} />} />
-      <Route path='orders' element={<OrdersPage cart = {cart} />} />
+      <Route index element={<HomePage cart={cart} 
+      loadCart= {loadCart} /> } />
+      <Route path='checkout' element={<CheckOutPages cart={cart} loadCart={loadCart} />} />
+      <Route path='orders' element={<OrdersPage cart = {cart} 
+      loadCart={loadCart} />} />
       <Route path="tracking/:orderId/:productId" element={<TrackingPage cart={cart} />} />
     </Routes>
   )
