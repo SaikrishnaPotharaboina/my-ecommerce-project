@@ -13,17 +13,10 @@ export function HomePage({ cart, loadCart }) {
 
   useEffect(() => {
     const getHomeData = async () => {
-      // const urlPath = search
-      //   ? `/api/products?search=${search}`
-      //   : "/api/products";
-      // const response = await axios.get(urlPath);
-
       const urlPath = search
-        ? `https://ecommerce-backend-ufb9.onrender.com/api/products?search=${search}`
-        : "https://ecommerce-backend-ufb9.onrender.com/api/products";
-
+        ? `/api/products?search=${search}`
+        : "/api/products";
       const response = await axios.get(urlPath);
-
       setProducts(response.data);
     };
     getHomeData();

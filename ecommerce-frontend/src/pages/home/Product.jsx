@@ -7,7 +7,7 @@ export function Product({ product, loadCart }) {
   const [showAddedMessage, setShowAddedMessage] = useState(false);
 
   const addToCart = async () => {
-    await axios.post("https://ecommerce-backend-ufb9.onrender.com/api/cart-items", {
+    await axios.post("/api/cart-items", {
       productId: product.id,
       quantity,
     });
@@ -28,7 +28,7 @@ export function Product({ product, loadCart }) {
       <div className="product-image-container">
         <img className="product-image"
           data-testid ="product-image"
-          src={`https://ecommerce-backend-ufb9.onrender.com/${product.image}`} />
+          src={product.image} />
       </div>
 
       <div className="product-name limit-text-to-2-lines">{product.name}</div>
@@ -37,8 +37,7 @@ export function Product({ product, loadCart }) {
         <img
           className="product-rating-stars"
           data-testid = 'product-rating-stars-image'
-          src={`https://ecommerce-backend-ufb9.onrender.com/images/ratings/rating-${product.rating.stars * 10}.png`}
-
+          src={`images/ratings/rating-${product.rating.stars * 10}.png`}
         />
         <div className="product-rating-count link-primary">
           {product.rating.count}
@@ -68,7 +67,7 @@ export function Product({ product, loadCart }) {
         className="added-to-cart"
         style={{ opacity: showAddedMessage ? 1 : 0 }}
       >
-        <img src="https://ecommerce-backend-ufb9.onrender.com/images/icons/checkmark.png" />
+        <img src="images/icons/checkmark.png" />
         Added
       </div>
 

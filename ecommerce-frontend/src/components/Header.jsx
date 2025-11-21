@@ -1,61 +1,46 @@
 import { useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router';
-import './header.css';
+import { Link,useNavigate ,useSearchParams} from 'react-router';
+import './header.css'
 
-const BACKEND_URL = "https://ecommerce-backend-ufb9.onrender.com";
-
-export function Header({ cart }) {
+export function Header({cart}) {
   const [searchParams] = useSearchParams('');
   const navigate = useNavigate();
+
 
   const searchText = searchParams.get('search');
   const [search, setSearch] = useState(searchText || '');
 
-  const updateSearchInput = (event) => {
+  const updateSearchInput = (event) =>{
     setSearch(event.target.value);
   };
-
-  const searchProducts = () => {
+  const searchProducts = () =>{
+    console.log(search);
     navigate(`/?search=${search}`);
-  };
+  }
 
-  let totalQuantity = 0;
-  cart.forEach((cartItem) => {
-    totalQuantity += cartItem.quantity;
-  });
 
+  let totalQuantity = 0 ;
+
+  cart .forEach((cartItem)=>{
+    totalQuantity+= cartItem.quantity;
+
+  })
   return (
     <>
       <div className="header">
         <div className="left-section">
           <Link to="/" className="header-link">
-            <img
-              className="logo"
-              src={`${BACKEND_URL}/images/logo-white.png`}
-            />
-            
-            {/* FIXED mobile-logo path */}
-            <img
-              className="mobile-logo"
-              src={`${BACKEND_URL}/images/mobile-logo-white.png`}
-            />
+            <img className="logo" src="images/logo-white.png" />
+            <img className="mobile-logo" src="images/mobile-logo-white.png" />
           </Link>
         </div>
 
         <div className="middle-section">
-          <input
-            className="search-bar"
-            type="text"
-            placeholder="Search"
-            value={search}
-            onChange={updateSearchInput}
-          />
+          <input className="search-bar" type="text" placeholder="Search" value={search} onChange={updateSearchInput} />
+
 
           <button className="search-button" onClick={searchProducts}>
-            <img
-              className="search-icon"
-              src={`${BACKEND_URL}/images/icons/search-icon.png`}
-            />
+            <img className="search-icon" src="images/icons/search-icon.png" />
           </button>
         </div>
 
@@ -65,10 +50,7 @@ export function Header({ cart }) {
           </Link>
 
           <Link className="cart-link header-link" to="/checkout">
-            <img
-              className="cart-icon"
-              src={`${BACKEND_URL}/images/icons/cart-icon.png`}
-            />
+            <img className="cart-icon" src="images/icons/cart-icon.png" />
             <div className="cart-quantity">{totalQuantity}</div>
             <div className="cart-text">Cart</div>
           </Link>

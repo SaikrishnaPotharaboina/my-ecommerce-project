@@ -13,7 +13,7 @@ export function DeliveryOptions({cartItem,deliveryOptions,loadCart}) {
           priceString = `${formatMoney(deliveryOption.priceCents)} - Shipping`;
         }
         const updateDeliveyOption = async () => {
-          await axios.put(`https://ecommerce-backend-ufb9.onrender.com/api/cart-items/${cartItem.productId}`,{
+          await axios.put(`/api/cart-items/${cartItem.productId}`,{
             deliveryOptionId:deliveryOption.id
           });
           await loadCart();
